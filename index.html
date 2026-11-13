@@ -763,6 +763,17 @@ details.fold[open] summary::after{transform:rotate(45deg)}
 .rest[aria-pressed="true"] .hb{color:var(--salmao)}
 .rest[aria-pressed="true"] .hb path{fill:var(--salmao)}
 .rest small{font-size:.78rem;color:var(--texto-2)}
+.rest-item{display:inline-flex;align-items:center;gap:.15rem}
+.rest-del{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--texto-2);cursor:pointer}
+.rest-del:hover{color:var(--salmao)}
+.rest-del svg{width:14px;height:14px}
+.rest-add{margin-top:1.4rem}
+.rest-form{margin-top:1rem;padding:1.1rem;border-radius:14px;border:1px solid var(--fio);background:var(--laca-2);display:grid;gap:.7rem}
+.rest-form[hidden]{display:none}
+.rest-form label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--ouro)}
+.rest-form input,.rest-form select{width:100%;min-height:48px;padding:0 1rem;border-radius:100px;border:1px solid var(--fio-forte);background:var(--laca);color:var(--texto);font:inherit;font-size:16px}
+.rest-form .acoes{display:flex;gap:.5rem;flex-wrap:wrap}
+.rest-form .erro{color:var(--salmao);font-size:.85rem;min-height:1em}
 
 /* ═══════════════════ RESPONSIVO ═══════════════════ */
 @media(max-width:380px){
@@ -1383,6 +1394,21 @@ details.fold[open] summary::after{transform:rotate(45deg)}
     <h2 class="title">Restaurantes <em>Giu&amp;Leo</em></h2>
     <p class="lead">A nossa lista, aquela que a gente vai montando e reenviando um pro outro no WhatsApp. Agora ela mora aqui. Toca em cada lugar quando a gente for, e o site guarda.</p>
     <div id="restGroups"></div>
+    <button class="btn ghost small rest-add" id="restAddBtn" type="button" aria-expanded="false" aria-controls="restForm">+ adicionar restaurante</button>
+    <form class="rest-form" id="restForm" hidden>
+      <label for="restNome">nome do lugar</label>
+      <input id="restNome" type="text" maxlength="40" autocomplete="off" placeholder="ex.: aquele japa novo">
+      <label for="restCat">categoria</label>
+      <select id="restCat"></select>
+      <input id="restCatNova" type="text" maxlength="24" autocomplete="off" placeholder="nome da nova categoria" hidden>
+      <label for="restNota">recadinho (opcional)</label>
+      <input id="restNota" type="text" maxlength="40" autocomplete="off" placeholder="ex.: pro nosso aniversário">
+      <p class="erro" id="restErro" aria-live="polite"></p>
+      <div class="acoes">
+        <button class="btn small" type="submit">adicionar</button>
+        <button class="btn ghost small" type="button" id="restCancelar">cancelar</button>
+      </div>
+    </form>
     <div class="bucket-meter" style="margin-top:1.4rem" aria-live="polite">já conquistamos <b id="restCount">0</b> de <b id="restTotal">0</b></div>
     <p class="fecho">Meta: riscar todos. Plano B: começar a lista de novo.</p>
   </section>
@@ -2343,17 +2369,28 @@ const restaurantes = {
 };
 const restNotas = {'Ho':'guardado pro seu aniversário','Oguru':'o nosso ritual'};
 let fomos = lerSalvo('giu-restaurantes', ['Oguru']);
-(function montarRest(){
+// os que a gente acrescenta pelo botão ficam guardados no celular: [{nome, cat, nota}]
+let restExtras = lerSalvo('giu-restaurantes-extras', []);
+const escRest = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function listaRest(){
+  const tudo = {};
+  Object.entries(restaurantes).forEach(([cat, l])=>{ tudo[cat] = l.map(nome=>({nome, nota:restNotas[nome]||''})); });
+  restExtras.forEach(r=>{ (tudo[r.cat] = tudo[r.cat] || []).push({nome:r.nome, nota:r.nota||'', extra:true}); });
+  return tudo;
+}
+function todosRest(){ return Object.values(listaRest()).flat().map(r=>r.nome); }
+function montarRest(){
   const box = document.getElementById('restGroups');
-  Object.entries(restaurantes).forEach(([cat, lista])=>{
+  box.innerHTML = '';
+  Object.entries(listaRest()).forEach(([cat, lista])=>{
     const g = document.createElement('div'); g.className = 'rest-group';
-    g.innerHTML = '<h3>'+cat+'</h3>';
+    g.innerHTML = '<h3>'+escRest(cat)+'</h3>';
     const l = document.createElement('div'); l.className = 'rest-list';
-    lista.forEach(nome=>{
+    lista.forEach(({nome, nota, extra})=>{
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'rest';
       b.setAttribute('aria-pressed', fomos.includes(nome) ? 'true' : 'false');
-      b.innerHTML = HEART_LINE + '<span>'+nome+'</span>' + (restNotas[nome] ? '<small>· '+restNotas[nome]+'</small>' : '');
+      b.innerHTML = HEART_LINE + '<span>'+escRest(nome)+'</span>' + (nota ? '<small>· '+escRest(nota)+'</small>' : '');
       b.onclick = ()=>{
         const on = !fomos.includes(nome);
         fomos = on ? fomos.concat(nome) : fomos.filter(x=>x!==nome);
@@ -2362,17 +2399,64 @@ let fomos = lerSalvo('giu-restaurantes', ['Oguru']);
         if(on) burstAt(b.querySelector('.hb'), 7);
         contarRest();
       };
-      l.appendChild(b);
+      if(!extra){ l.appendChild(b); return; }
+      // os acrescentados ganham um x pra tirar da lista (caso tenha sido engano)
+      const w = document.createElement('span'); w.className = 'rest-item';
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'rest-del';
+      x.setAttribute('aria-label', 'tirar '+nome+' da lista');
+      x.innerHTML = '<svg aria-hidden="true"><use href="#xis"/></svg>';
+      x.onclick = ()=>{
+        if(!confirm('Tirar "'+nome+'" da lista?')) return;
+        restExtras = restExtras.filter(r=>r.nome!==nome);
+        salvar('giu-restaurantes-extras', restExtras);
+        fomos = fomos.filter(n=>n!==nome); salvar('giu-restaurantes', fomos);
+        montarRest();
+      };
+      w.append(b, x); l.appendChild(w);
     });
     g.appendChild(l); box.appendChild(g);
   });
-  document.getElementById('restTotal').textContent = Object.values(restaurantes).flat().length;
-})();
+  document.getElementById('restTotal').textContent = todosRest().length;
+  contarRest();
+}
 function contarRest(){
-  const todos = Object.values(restaurantes).flat();
+  const todos = todosRest();
   document.getElementById('restCount').textContent = fomos.filter(n=>todos.includes(n)).length;
 }
-contarRest();
+montarRest();
+
+// botão + formulário de adicionar restaurante
+(function(){
+  const btn = document.getElementById('restAddBtn'), form = document.getElementById('restForm');
+  const nome = document.getElementById('restNome'), cat = document.getElementById('restCat');
+  const catNova = document.getElementById('restCatNova'), nota = document.getElementById('restNota');
+  const erro = document.getElementById('restErro');
+  function opcoes(){
+    cat.innerHTML = Object.keys(listaRest()).map(c=>'<option>'+escRest(c)+'</option>').join('')
+                  + '<option value="__nova">+ nova categoria…</option>';
+  }
+  function abrir(sim){
+    form.hidden = !sim; btn.hidden = sim;
+    btn.setAttribute('aria-expanded', sim ? 'true' : 'false');
+    if(sim){ opcoes(); catNova.hidden = true; erro.textContent = ''; nome.focus(); }
+    else { form.reset(); btn.focus(); }
+  }
+  btn.onclick = ()=>abrir(true);
+  document.getElementById('restCancelar').onclick = ()=>abrir(false);
+  cat.onchange = ()=>{ catNova.hidden = cat.value !== '__nova'; if(!catNova.hidden) catNova.focus(); };
+  form.onsubmit = e=>{
+    e.preventDefault();
+    const n = nome.value.trim().replace(/\s+/g,' ');
+    const c = cat.value === '__nova' ? catNova.value.trim().replace(/\s+/g,' ') : cat.value;
+    if(!n){ erro.textContent = 'Falta o nome do lugar.'; nome.focus(); return; }
+    if(!c){ erro.textContent = 'Falta o nome da categoria.'; catNova.focus(); return; }
+    if(todosRest().some(x=>x.toLowerCase() === n.toLowerCase())){ erro.textContent = 'Esse já está na lista!'; nome.focus(); return; }
+    restExtras = restExtras.concat({nome:n, cat:c, nota:nota.value.trim()});
+    salvar('giu-restaurantes-extras', restExtras);
+    abrir(false); montarRest();
+  };
+})();
 
 /* ═══════════════════ PLACAR SINCRONIZADO (os dois celulares) ═══════════════════ */
 // Cada mudança vai pra uma fila que sobe pro /api/placar. Se a internet cair, a fila espera.

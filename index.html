@@ -1410,6 +1410,7 @@ details.fold[open] summary::after{transform:rotate(45deg)}
       </div>
     </form>
     <div class="bucket-meter" style="margin-top:1.4rem" aria-live="polite">já conquistamos <b id="restCount">0</b> de <b id="restTotal">0</b></div>
+    <p class="sync-status" id="restSync" data-st="?">conectando a lista…</p>
     <p class="fecho">Meta: riscar todos. Plano B: começar a lista de novo.</p>
   </section>
 
@@ -2396,6 +2397,7 @@ function montarRest(){
         fomos = on ? fomos.concat(nome) : fomos.filter(x=>x!==nome);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         salvar('giu-restaurantes', fomos);
+        enfileirarRest({op:'fomos', nome, on});
         if(on) burstAt(b.querySelector('.hb'), 7);
         contarRest();
       };
@@ -2411,6 +2413,7 @@ function montarRest(){
         restExtras = restExtras.filter(r=>r.nome!==nome);
         salvar('giu-restaurantes-extras', restExtras);
         fomos = fomos.filter(n=>n!==nome); salvar('giu-restaurantes', fomos);
+        enfileirarRest({op:'del', nome});
         montarRest();
       };
       w.append(b, x); l.appendChild(w);
@@ -2452,11 +2455,97 @@ montarRest();
     if(!n){ erro.textContent = 'Falta o nome do lugar.'; nome.focus(); return; }
     if(!c){ erro.textContent = 'Falta o nome da categoria.'; catNova.focus(); return; }
     if(todosRest().some(x=>x.toLowerCase() === n.toLowerCase())){ erro.textContent = 'Esse já está na lista!'; nome.focus(); return; }
-    restExtras = restExtras.concat({nome:n, cat:c, nota:nota.value.trim()});
+    const novo = {nome:n, cat:c, nota:nota.value.trim()};
+    restExtras = restExtras.concat(novo);
     salvar('giu-restaurantes-extras', restExtras);
+    enfileirarRest({op:'add', rest:novo});
     abrir(false); montarRest();
   };
 })();
+
+// ── sincroniza a lista entre os dois celulares (/api/restaurantes, mesmo banco do placar) ──
+// Cada mudança entra numa fila que sobe pro servidor; sem internet, a fila espera.
+// Na primeira vez, o celular manda tudo que já tinha guardado e o servidor soma com o que já existe.
+let restSyncLigado = null; // null = ainda não sei · true · false
+let filaRest = lerSalvo('giu-rest-fila', []);
+if(!lerSalvo('giu-rest-juntou', false) && !filaRest.some(o=>o.op==='juntar')){
+  filaRest.unshift({op:'juntar', extras:restExtras, fomos});
+  salvar('giu-rest-fila', filaRest);
+}
+let enviandoRest = false;
+const restSyncEl = document.getElementById('restSync');
+function statusRest(st){
+  restSyncEl.dataset.st = st;
+  restSyncEl.textContent = {
+    'on': 'Sincronizado: o que um celular acrescenta ou marca, aparece no outro.',
+    'off': 'Lista guardada só neste celular.',
+    'sem-net': 'Sem internet agora. As mudanças ficam guardadas e sobem quando voltar.'
+  }[st] || 'conectando a lista…';
+}
+async function apiRest(corpo){
+  const r = await fetch('/api/restaurantes', corpo
+    ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(corpo)}
+    : {cache:'no-store'});
+  if(r.status === 503 || r.status === 404){ const e = new Error('desligado'); e.desligado = true; throw e; }
+  if(!r.ok) throw new Error('http '+r.status);
+  return r.json();
+}
+function aplicarRest(s){
+  if(!s || !Array.isArray(s.extras) || !Array.isArray(s.fomos)) return;
+  // os originais primeiro na ordem do código; os acrescentados na ordem em que já estavam aqui
+  const ordem = restExtras.map(r=>r.nome.toLowerCase());
+  const extras = s.extras.slice().sort((a,b)=>{
+    const ia = ordem.indexOf(a.nome.toLowerCase()), ib = ordem.indexOf(b.nome.toLowerCase());
+    return (ia<0?1e9:ia) - (ib<0?1e9:ib);
+  });
+  if(JSON.stringify(extras) === JSON.stringify(restExtras) && JSON.stringify(s.fomos.slice().sort()) === JSON.stringify(fomos.slice().sort())) return;
+  restExtras = extras; salvar('giu-restaurantes-extras', restExtras);
+  fomos = s.fomos; salvar('giu-restaurantes', fomos);
+  montarRest();
+}
+function falhaRest(e){
+  if(e && e.desligado){ restSyncLigado = false; filaRest = []; salvar('giu-rest-fila', filaRest); statusRest('off'); }
+  else statusRest('sem-net');
+}
+function enfileirarRest(op){
+  if(restSyncLigado === false) return;
+  filaRest.push(op); salvar('giu-rest-fila', filaRest);
+  enviarRest();
+}
+async function enviarRest(){
+  if(enviandoRest || !filaRest.length) return;
+  enviandoRest = true;
+  try{
+    while(filaRest.length){
+      const op = filaRest[0];
+      const s = await apiRest(op);
+      if(op.op === 'juntar') salvar('giu-rest-juntou', true);
+      filaRest.shift(); salvar('giu-rest-fila', filaRest);
+      restSyncLigado = true;
+      if(!filaRest.length) aplicarRest(s);
+    }
+    statusRest('on');
+  }catch(e){ falhaRest(e); }
+  finally{ enviandoRest = false; }
+}
+async function puxarRest(){
+  if(restSyncLigado === false) return;
+  if(filaRest.length) return enviarRest();
+  try{
+    const s = await apiRest();
+    restSyncLigado = true; statusRest('on');
+    if(!filaRest.length && !enviandoRest) aplicarRest(s);
+  }catch(e){ falhaRest(e); }
+}
+puxarRest();
+// só pergunta pro servidor com o capítulo dos restaurantes aberto e a tela ligada
+let restTick = 0, restAberto = false;
+setInterval(()=>{
+  const aberto = chapters[current].id === 'restaurantes' && !document.hidden;
+  if(aberto && (!restAberto || ++restTick % 5 === 0)) puxarRest();
+  restAberto = aberto;
+}, 1000);
+window.addEventListener('online', ()=>{ if(filaRest.length) enviarRest(); });
 
 /* ═══════════════════ PLACAR SINCRONIZADO (os dois celulares) ═══════════════════ */
 // Cada mudança vai pra uma fila que sobe pro /api/placar. Se a internet cair, a fila espera.

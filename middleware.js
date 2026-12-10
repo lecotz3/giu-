@@ -78,7 +78,7 @@ const TELA = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Só nós dois</title>
+<title>Chave</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#120A0B">
 <meta property="og:title" content="Para a Giuliana ❤, de Leo">
@@ -161,9 +161,9 @@ h1{font-family:var(--mincho); font-weight:600; font-size:clamp(1.85rem, 8vw, 2.3
 </head>
 <body>
 <main id="tela">
-  <div class="prato" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 2.8 4.5 6.6 4.5c2.2 0 3.6 1.2 5.4 3.2 1.8-2 3.2-3.2 5.4-3.2 3.8 0 5.7 3.9 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></div>
+  <div class="prato" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0zM5 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z"/><path d="M11.6 10.8H22.5v2.4H11.6z"/><path d="M19.6 13h2.3v3.6h-2.3zM15.8 13h2.1v2.6h-2.1z"/></svg></div>
   <span class="rotulo">só nós dois</span>
-  <h1>A nossa data</h1>
+  <h1>Chave</h1>
   <p class="sub">O dia em que a gente começou a namorar.</p>
 
   <div class="data" id="data" aria-hidden="true">

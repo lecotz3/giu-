@@ -7,7 +7,7 @@
 // EDITAR: pra trocar a senha, rode no terminal (troque DDMMAAAA pela nova data):
 //   node -e "const c=require('crypto');const h=s=>c.createHash('sha256').update(s).digest('hex');console.log(h(h('giu-cadeado:v1:DDMMAAAA')))"
 // e cole o resultado em HASH_DA_CHAVE. Todo mundo vai precisar digitar a data de novo.
-const HASH_DA_CHAVE = '01af61f478b205f99863b66a511c51560f6a77f5e032b95c8b9dd13bd6bb8b8f';
+const HASH_DA_CHAVE = 'c5c1c7e0e36d93ce3f4ffbd6c871ef3a660617ed3bd9b15457ebe867ecd4c5d6';
 const COOKIE = 'giu_chave';
 const UM_ANO = 60 * 60 * 24 * 365;
 

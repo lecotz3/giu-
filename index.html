@@ -786,6 +786,122 @@ details.fold[open] summary::after{transform:rotate(45deg)}
 @media(max-height:700px){
   .prato{width:min(66vw,330px)}
 }
+/* ═══════════════════ FELIZ 25 ═══════════════════ */
+#aniversario [hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#aniversario .lead em{font-style:normal;color:var(--sakura)}
+/* o lacre até meia-noite */
+.lacre{margin-top:1.4rem;padding:clamp(1.6rem,6vw,2.6rem) 1.4rem;border-radius:16px;border:1px solid var(--fio);background:var(--laca-2);text-align:center;box-shadow:var(--sombra)}
+.lacre-selo{width:84px;height:84px;transform:rotate(-6deg);filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+.lacre-txt{font-family:var(--serif);font-weight:600;font-size:clamp(1.15rem,4.2vw,1.35rem);margin:1.1rem auto .4rem;max-width:26ch;text-wrap:balance}
+.lacre-cd{display:flex;justify-content:center;gap:clamp(.6rem,4vw,1.4rem);margin:1.3rem 0 1rem}
+.lacre-cd span{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro)}
+.lacre-cd b{font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,10vw,3.2rem);line-height:1;color:var(--salmao);font-variant-numeric:tabular-nums;min-width:2ch}
+.lacre-sub{font-size:.9rem;color:var(--texto-2)}
+.niver.abrindo{animation:niverIn 1.4s var(--ease) both}
+@keyframes niverIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+
+/* o bolo */
+.bolo-card{margin-top:1.4rem;padding:1.2rem 1rem 1.4rem;border-radius:18px;border:1px solid var(--fio);background:radial-gradient(120% 80% at 50% 10%,var(--laca-4),var(--laca-2) 70%);text-align:center;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.bolo{width:min(100%,380px);height:auto;display:block;margin:0 auto;overflow:visible}
+.vela .alvo{cursor:pointer}
+.vela .chama{transform-box:fill-box;transform-origin:50% 100%;animation:chama .9s ease-in-out infinite alternate;transition:opacity .35s,transform .35s}
+.vela[data-v="1"] .chama{animation-delay:-.4s}
+.vela .halo{transition:opacity .5s;animation:halo 1.6s ease-in-out infinite alternate}
+.vela.apagada .chama{opacity:0;transform:scale(.2) translateY(6px);animation:none}
+.vela.apagada .halo{opacity:0;animation:none}
+.bolo.cantando .chama{animation-duration:.45s}
+@keyframes chama{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.04,.95) rotate(-1deg)}}
+@keyframes halo{from{opacity:.7}to{opacity:1}}
+.fumaca{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(220,205,200,.45);pointer-events:none;animation:fumaca 1.6s ease-out forwards}
+@keyframes fumaca{from{opacity:.8;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx,6px),-70px) scale(2.6)}}
+.boneca{animation:boneca 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes boneca{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.bolo-status{margin:.6rem auto 1rem;font-family:var(--serif);font-weight:600;font-size:1.08rem;max-width:30ch;text-wrap:balance}
+.bolo-acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem}
+.bolo-acoes .btn.on{box-shadow:inset 0 0 0 1px var(--salmao);color:var(--salmao)}
+.bolo-dica{margin-top:.8rem;font-size:.86rem;color:var(--texto-2)}
+
+/* o pedido */
+.pedido{margin-top:.4rem}
+.pedido textarea{width:100%;margin-top:1rem;padding:1rem 1.1rem;border-radius:10px;border:1px solid var(--fio-forte);background:var(--fibra),var(--washi);color:var(--tinta);font-family:var(--serif);font-weight:500;font-size:1.06rem;line-height:1.7;resize:vertical}
+.pedido textarea:focus{outline:2px solid var(--salmao);outline-offset:2px}
+.pedido-acoes{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:.8rem}
+.pedido-ok{font-size:.9rem;color:var(--ouro-claro)}
+
+/* as caixinhas */
+.caixas-meter{margin-top:1rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
+.caixas-meter b{color:var(--salmao);font-variant-numeric:tabular-nums}
+.caixas{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:.9rem .7rem;margin-top:1rem}
+.caixa{position:relative;background:none;border:0;padding:0;cursor:pointer;aspect-ratio:1/1.12;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:var(--texto)}
+.caixa .corpo{position:relative;width:78%;height:62%;border-radius:4px 4px 7px 7px;background:var(--brilho),var(--fibra),var(--washi);box-shadow:0 10px 18px rgba(0,0,0,.5);display:grid;place-items:center;overflow:hidden}
+.caixa .corpo::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:12%;transform:translateX(-50%);background:var(--vermelhao)}
+.caixa .num{position:relative;z-index:1;font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--tinta);background:var(--washi);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;box-shadow:0 0 0 1.5px var(--vermelhao)}
+.caixa .tampa{position:absolute;bottom:58%;width:88%;height:18%;border-radius:4px;background:var(--fibra),var(--washi-2);box-shadow:0 4px 8px rgba(0,0,0,.35);transition:transform .7s var(--ease)}
+.caixa .tampa::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:11%;transform:translateX(-50%);background:var(--vermelhao)}
+.caixa .tampa::after{content:'';position:absolute;left:50%;top:-11px;width:26px;height:14px;transform:translateX(-50%);border:3px solid var(--vermelhao);border-radius:50% 50% 0 0;border-bottom:0}
+.caixa:hover .tampa{transform:translateY(-4px) rotate(-3deg)}
+.caixa.tremendo{animation:tremer .5s ease-in-out}
+@keyframes tremer{0%,100%{transform:none}20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+.caixa.aberta .tampa{transform:translate(18px,-26px) rotate(24deg);opacity:.9}
+.caixa.aberta .corpo{background:var(--laca-3);box-shadow:inset 0 0 0 1px var(--fio-forte),0 10px 18px rgba(0,0,0,.5)}
+.caixa.aberta .corpo::before{opacity:.25}
+.caixa.aberta .num{background:transparent;box-shadow:none;color:var(--sakura)}
+.caixa.aberta.rara .corpo{box-shadow:inset 0 0 0 2px var(--ouro),0 0 22px rgba(201,163,94,.45)}
+.caixa.aberta.rara .num{color:var(--ouro-claro)}
+.caixa .rot{margin-top:.5rem;font-size:.72rem;letter-spacing:.06em;line-height:1.3;color:var(--texto-2);text-align:center;min-height:2.6em}
+.caixa.aberta .rot{color:var(--texto)}
+.caixa:focus-visible{outline:2px solid var(--salmao);outline-offset:4px;border-radius:8px}
+.vale{margin-top:1.4rem}
+.vale-papel{position:relative;padding:1.5rem 1.4rem 1.2rem;border-radius:6px;background:var(--fibra),var(--washi);color:var(--tinta);box-shadow:var(--sombra-alta);animation:valeIn .7s var(--ease) both}
+.vale-papel::before{content:'';position:absolute;inset:8px;border:1.5px dashed rgba(195,51,57,.35);border-radius:4px;pointer-events:none}
+.vale.rara .vale-papel::before{border:1.5px solid var(--ouro)}
+@keyframes valeIn{from{opacity:0;transform:translateY(18px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.vale-tag{position:relative;display:inline-block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--washi);background:var(--vermelhao);padding:.2rem .6rem;border-radius:100px}
+.vale.rara .vale-tag{background:var(--ouro);color:var(--laca)}
+.vale-papel h4{position:relative;font-family:var(--serif);font-weight:700;font-size:clamp(1.35rem,5vw,1.7rem);line-height:1.25;margin:.7rem 0 .5rem;text-wrap:balance}
+.vale-papel p{position:relative;font-family:var(--serif);font-weight:500;line-height:1.75;max-width:50ch}
+.vale-papel .vale-de{margin-top:.6rem;font-family:var(--sans);font-size:.86rem;color:var(--tinta-2)}
+.vale-rodape{position:relative;display:flex;justify-content:space-between;align-items:flex-end;margin-top:1rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-2)}
+.vale-rodape .hanko{width:46px;height:46px;transform:rotate(-8deg)}
+
+/* o dicionário */
+.dicio{margin-top:1.2rem;padding:clamp(1.3rem,5vw,2.2rem);border-radius:6px;background:var(--fibra),var(--washi);color:var(--tinta);box-shadow:var(--sombra-alta);column-width:300px;column-gap:2.2rem}
+.verbete{break-inside:avoid;padding:.2rem 0 1rem;margin-bottom:.9rem;border-bottom:1px solid rgba(106,84,82,.2)}
+.verbete:last-child{border-bottom:0}
+.verbete dt{font-family:var(--serif);font-weight:700;font-size:1.3rem;line-height:1.25}
+.verbete .cls{font-family:var(--sans);font-weight:400;font-style:italic;font-size:.86rem;color:var(--tinta-2);margin-left:.4rem}
+.verbete dd{margin-top:.25rem;font-size:.95rem;line-height:1.6}
+.verbete .ex{display:block;margin-top:.3rem;font-family:var(--serif);font-weight:500;color:var(--salmao-escuro)}
+.verbete .cont{display:inline-block;margin-top:.4rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--vermelhao);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* quem disse */
+.qd-card{margin-top:1.3rem;padding:clamp(1.3rem,4vw,2rem);border-radius:14px;border:1px solid var(--fio);background:var(--laca-2);box-shadow:var(--sombra)}
+.qd-prog{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);margin-bottom:.9rem;font-variant-numeric:tabular-nums}
+.qd-frase{font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.4;margin-bottom:1.3rem;text-wrap:balance;overflow-wrap:anywhere}
+.qd-opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.qd-opt{min-height:52px;border-radius:10px;border:1px solid var(--fio);background:var(--laca-3);color:var(--texto);cursor:pointer;font-size:1rem;font-family:var(--sans);transition:border-color .25s,background .25s,transform .3s var(--ease)}
+.qd-opt:hover:not(:disabled){border-color:var(--salmao);transform:translateY(-2px)}
+.qd-opt:disabled{cursor:default}
+.qd-opt.right{background:var(--salmao);border-color:var(--salmao);color:var(--tinta);font-weight:700}
+.qd-opt.wrong{border-color:#8A4A4A;color:var(--texto-2);text-decoration:line-through}
+.qd-ctx{margin-top:1rem;color:var(--texto-2);font-size:.95rem;min-height:1.5em}
+.qd-ctx b{color:var(--texto)}
+#qdNext{margin-top:1rem}
+.qd-fim{text-align:center}
+.qd-fim .score{font-family:var(--serif);font-weight:700;font-size:3.2rem;color:var(--salmao);line-height:1.1}
+.qd-fim p{margin:.7rem auto 1.2rem;max-width:34ch}
+
+/* a melhor fase */
+.melhor-fase{margin-top:1.2rem;padding:1.6rem 0 .4rem;border-top:1px solid var(--fio);text-align:center}
+.melhor-fase blockquote{font-family:var(--serif);font-weight:600;font-size:clamp(1.6rem,6.4vw,2.4rem);line-height:1.3;color:var(--sakura);text-wrap:balance}
+.melhor-fase figcaption{margin-top:.8rem;color:var(--texto-2)}
+.melhor-fase figcaption b{color:var(--salmao);font-family:var(--serif);font-size:1.2rem}
+.letter-niver{margin-top:2.2rem}
+.niver-fim{display:flex;flex-direction:column;align-items:center;gap:1rem;margin-top:3rem;text-align:center}
+.niver-fim-txt{font-family:var(--serif);font-weight:600;font-size:clamp(1.15rem,4.2vw,1.4rem);max-width:28ch;text-wrap:balance}
+.niver-fim-txt em{font-style:normal;color:var(--salmao)}
+
 /* quem prefere menos movimento vê tudo parado, mas vê tudo */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.1ms!important}
@@ -862,6 +978,158 @@ details.fold[open] summary::after{transform:rotate(45deg)}
     <div class="esteira">
       <div class="esteira-cap"><span>os capítulos</span><span>toca num prato</span></div>
       <div class="esteira-row"><div class="esteira-fixos" id="esteiraFixos"></div><div class="esteira-rail" id="esteiraRail"><div class="esteira-track" id="esteira"></div></div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FELIZ 25 (15.12.2026) ══════════════ -->
+  <!-- Fica lacrado até a meia-noite do dia 15. Pra ver antes, abra o site com ?ensaio no fim do endereço. -->
+  <section id="aniversario" class="chapter" data-title="Feliz 25" data-part="0" data-band="15.12.2026 · o seu dia" data-new>
+    <h2 class="title">Feliz <em>25</em>, princesa</h2>
+
+    <!-- o lacre: aparece até dar meia-noite -->
+    <div class="lacre" id="niverLacre">
+      <svg class="lacre-selo" aria-hidden="true"><use href="#selo"/></svg>
+      <p class="lacre-txt">Esse capítulo está lacrado até o seu dia começar.</p>
+      <div class="lacre-cd" aria-live="off"><span><b id="nv-h">00</b>horas</span><span><b id="nv-m">00</b>minutos</span><span><b id="nv-s">00</b>segundos</span></div>
+      <p class="lacre-sub">À meia-noite ele abre sozinho. Pode deixar essa tela aberta.</p>
+    </div>
+
+    <div class="niver" id="niverConteudo" hidden>
+      <p class="lead">Hoje o site inteiro é seu. Eu fui na nossa conversa, li de junho até ontem e montei esse capítulo com coisas que <em>você</em> me disse. Primeiro, o mais importante: o bolo.</p>
+
+      <!-- O BOLO -->
+      <div class="bolo-card">
+        <svg class="bolo" id="bolo" viewBox="0 0 320 300" role="img" aria-label="Um bolo vermelho e rosa com as velas 2 e 5 acesas e uma bonequinha em cima">
+          <defs>
+            <radialGradient id="chamaG" cx="50%" cy="70%" r="60%">
+              <stop offset="0" stop-color="#FFF6D8"/>
+              <stop offset=".45" stop-color="#FFD27A"/>
+              <stop offset="1" stop-color="#F0876C"/>
+            </radialGradient>
+            <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="rgba(255,214,140,.45)"/>
+              <stop offset="1" stop-color="rgba(255,214,140,0)"/>
+            </radialGradient>
+          </defs>
+          <!-- prato -->
+          <ellipse cx="160" cy="262" rx="150" ry="20" fill="#170D0F"/>
+          <ellipse cx="160" cy="258" rx="150" ry="20" fill="none" stroke="#C9A35E" stroke-width="2"/>
+          <!-- andar de baixo: vermelho -->
+          <path d="M38 180 v66 a122 18 0 0 0 244 0 v-66z" fill="#C33339"/>
+          <ellipse cx="160" cy="180" rx="122" ry="18" fill="#D9474C"/>
+          <path d="M38 214 a122 18 0 0 0 244 0" fill="none" stroke="#F3B4C3" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <g fill="#F3B4C3" id="babado1"></g>
+          <!-- andar de cima: rosa -->
+          <path d="M84 126 v52 a76 12 0 0 0 152 0 v-52z" fill="#F3B4C3"/>
+          <ellipse cx="160" cy="126" rx="76" ry="12" fill="#F8CBD6"/>
+          <path d="M84 154 a76 12 0 0 0 152 0" fill="none" stroke="#C33339" stroke-width="2.5" stroke-dasharray="1 8" stroke-linecap="round"/>
+          <g fill="#C33339" id="babado2"></g>
+          <!-- pontinhos de ouro -->
+          <g fill="#C9A35E"><circle cx="70" cy="236" r="2.2"/><circle cx="120" cy="244" r="2.2"/><circle cx="200" cy="244" r="2.2"/><circle cx="250" cy="236" r="2.2"/><circle cx="160" cy="246" r="2.2"/></g>
+
+          <!-- velas 2 e 5 -->
+          <g class="vela" data-v="0">
+            <circle class="halo" cx="134" cy="40" r="30" fill="url(#halo)"/>
+            <text x="134" y="122" text-anchor="middle" font-family="Shippori Mincho, serif" font-weight="700" font-size="64" fill="#F3ECE2" stroke="#C9A35E" stroke-width="1.5">2</text>
+            <line x1="134" y1="74" x2="134" y2="62" stroke="#3a2a2a" stroke-width="2" stroke-linecap="round"/>
+            <path class="chama" d="M134 26 C 124 40 126 52 134 62 C 142 52 144 40 134 26Z" fill="url(#chamaG)"/>
+            <circle class="alvo" cx="134" cy="48" r="26" fill="transparent"/>
+          </g>
+          <g class="vela" data-v="1">
+            <circle class="halo" cx="186" cy="40" r="30" fill="url(#halo)"/>
+            <text x="186" y="122" text-anchor="middle" font-family="Shippori Mincho, serif" font-weight="700" font-size="64" fill="#F3ECE2" stroke="#C9A35E" stroke-width="1.5">5</text>
+            <line x1="186" y1="74" x2="186" y2="62" stroke="#3a2a2a" stroke-width="2" stroke-linecap="round"/>
+            <path class="chama" d="M186 26 C 176 40 178 52 186 62 C 194 52 196 40 186 26Z" fill="url(#chamaG)"/>
+            <circle class="alvo" cx="186" cy="48" r="26" fill="transparent"/>
+          </g>
+
+          <!-- a bonequinha (de chapéu de sakura) -->
+          <g class="boneca" transform="translate(238 80)">
+            <ellipse cx="8" cy="40" rx="10" ry="3" fill="rgba(0,0,0,.18)"/>
+            <path d="M-4 22 q-10 -6 -8 -16 q6 4 10 10z" fill="#F3ECE2" opacity=".9"/>
+            <path d="M20 22 q10 -6 8 -16 q-6 4 -10 10z" fill="#F3ECE2" opacity=".9"/>
+            <rect x="-1" y="20" width="18" height="20" rx="8" fill="#F6D7C6"/>
+            <circle cx="8" cy="12" r="11" fill="#F6D7C6"/>
+            <circle cx="4" cy="12" r="1.3" fill="#1E1416"/><circle cx="12" cy="12" r="1.3" fill="#1E1416"/>
+            <ellipse cx="2" cy="16" rx="2" ry="1.2" fill="#F0876C" opacity=".55"/><ellipse cx="14" cy="16" rx="2" ry="1.2" fill="#F0876C" opacity=".55"/>
+            <use href="#flor" x="-4" y="-15" width="24" height="24" fill="#F3B4C3"/>
+          </g>
+        </svg>
+
+        <p class="bolo-status" id="boloStatus" aria-live="polite">Duas velinhas acesas. Toca em cada chama pra apagar.</p>
+        <div class="bolo-acoes">
+          <button class="btn ghost small" type="button" id="cantarBtn">cantar parabéns</button>
+          <button class="btn ghost small" type="button" id="soprarBtn">soprar de verdade</button>
+          <button class="btn ghost small" type="button" id="reacenderBtn" hidden>acender de novo</button>
+        </div>
+        <p class="bolo-dica" id="soprarDica" hidden>Sopra no microfone do celular, bem pertinho.</p>
+      </div>
+
+      <div class="pedido" id="pedido" hidden>
+        <h3 class="subhead">Agora faz um pedido</h3>
+        <p>Escreve aqui. Fica guardado só nesse celular, nem eu consigo ler. No ano que vem a gente abre junto e vê se virou verdade.</p>
+        <label class="sr" for="pedidoTxt">O seu pedido</label>
+        <textarea id="pedidoTxt" rows="3" maxlength="400" placeholder="eu desejo..."></textarea>
+        <div class="pedido-acoes">
+          <button class="btn small" type="button" id="pedidoBtn">guardar o pedido</button>
+          <span class="pedido-ok" id="pedidoOk" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- AS CAIXINHAS -->
+      <h3 class="subhead">Sete caixinhas surpresa</h3>
+      <p>Igual às suas Sonny Angels: você só sabe o que vem quando abre. Cada caixinha tem um vale, tirado de alguma coisa que você me falou. Seis são normais e uma é rara.</p>
+      <div class="caixas-meter" aria-live="polite"><span><b id="cxCount">0</b> de <b>7</b> abertas</span></div>
+      <div class="caixas" id="caixas"></div>
+      <div class="vale" id="vale" hidden aria-live="polite">
+        <div class="vale-papel">
+          <span class="vale-tag" id="valeTag">vale</span>
+          <h4 id="valeT"></h4>
+          <p id="valeD"></p>
+          <p class="vale-de" id="valeF"></p>
+          <div class="vale-rodape"><span>validade: pra sempre</span><svg class="hanko" aria-hidden="true"><use href="#selo"/></svg></div>
+        </div>
+      </div>
+
+      <!-- O DICIONÁRIO -->
+      <h3 class="subhead">Dicionário Giu · Português</h3>
+      <p>O idioma que eu mais falo no mundo. Os números são de verdade: contei na nossa conversa.</p>
+      <div class="dicio" id="dicio"></div>
+
+      <!-- QUEM DISSE? -->
+      <h3 class="subhead">Quem disse?</h3>
+      <p>Frases de verdade da nossa conversa. Você sabe quem mandou cada uma?</p>
+      <div class="qd-card" id="qdCard">
+        <div class="qd-prog" id="qdProg"></div>
+        <blockquote class="qd-frase" id="qdFrase"></blockquote>
+        <div class="qd-opts">
+          <button class="qd-opt" type="button" data-q="G">a Giu</button>
+          <button class="qd-opt" type="button" data-q="L">o Leo</button>
+        </div>
+        <p class="qd-ctx" id="qdCtx" aria-live="polite"></p>
+        <button class="btn small" type="button" id="qdNext" hidden>próxima</button>
+      </div>
+
+      <!-- A MELHOR FASE -->
+      <h3 class="subhead">A sua melhor fase</h3>
+      <figure class="melhor-fase">
+        <blockquote>“sua melhor fase vai ser a que eu tô”</blockquote>
+        <figcaption>você, no dia 3 de novembro. E completou: <b>“25”</b>.</figcaption>
+      </figure>
+
+      <!-- EDITAR: a cartinha de aniversário -->
+      <div class="letter letter-niver">
+        <div class="to">Feliz aniversário, minha linda,</div>
+        <p>Você mesma avisou que os 25 iam ser a melhor fase. Então eu só vim garantir que ela comece do jeito certo: com bolo do jeito que você imaginou, vela com a sua idade e eu do seu lado.</p>
+        <p>Um dia você me mandou "obrigada por voltar pra mim". Eu nunca te respondi direito, então respondo agora: quem agradece sou eu. Por cada "eu te amo muito muito", por cada "eu com mais", por cada vez que você desceu com a Wendy e voltou pra me contar como foi.</p>
+        <p>Daqui a doze dias a gente vai pro Rio virar o ano junto. Depois vem o Chile, e depois o que a gente quiser. Eu quero estar em todos os seus aniversários, princesa. E cada um deles eu vou fazer questão de comemorar desse jeito.</p>
+        <div class="assina"><svg class="hanko" aria-hidden="true"><use href="#selo"/></svg><span>Seu Leo</span></div>
+      </div>
+
+      <div class="niver-fim">
+        <button class="selo-btn" type="button" id="comemorarBtn">comemorar</button>
+        <p class="niver-fim-txt" id="niverFimTxt">Aperta o selo. É seu.</p>
+      </div>
     </div>
   </section>
 
@@ -1616,6 +1884,7 @@ const viagemChile = new Date("2027-06-01T00:00:00-03:00");
 
 // as partes do cardápio e a cor do aro de cada prato
 const partes = {
+  "0": {nome:"o seu dia",       aro:"var(--vermelhao)"},
   "1": {nome:"nós até aqui",     aro:"var(--salmao)"},
   "2": {nome:"você",             aro:"var(--sakura)"},
   "3": {nome:"daqui pra frente", aro:"var(--ouro)"},
@@ -1958,7 +2227,9 @@ function rioTick(){
   }
 }
 document.getElementById('heroNews').onclick = ()=>{
-  const alvo = Date.now() < oguruData.getTime() + 3*3600000 ? 'campeonato' : Date.now() > viagemRio.volta ? 'chile' : 'rio';
+  const agora = Date.now();
+  const naJanelaNiver = agora > niverAbre.getTime() - 3*86400000 && agora < niverFim.getTime();
+  const alvo = naJanelaNiver ? 'aniversario' : agora < oguruData.getTime() + 3*3600000 ? 'campeonato' : agora > viagemRio.volta ? 'chile' : 'rio';
   go(chapters.findIndex(c=>c.id===alvo));
 };
 
@@ -2798,6 +3069,336 @@ if('serviceWorker' in navigator && location.protocol !== 'file:'){
   if(ios) box.hidden = false;
 })();
 
+/* ═══════════════════ FELIZ 25 ═══════════════════ */
+// EDITAR: quando o capítulo abre (meia-noite do dia 15, horário de Brasília)
+const niverAbre = new Date("2026-12-15T00:00:00-03:00");
+const niverFim = new Date("2026-12-16T00:00:00-03:00");
+const niverEnsaio = /[?&]ensaio\b/.test(location.search);
+const niverAberto = ()=> niverEnsaio || Date.now() >= niverAbre.getTime();
+
+// EDITAR: os vales das caixinhas (o "rara: true" é o raro, aparece dourado)
+const vales = [
+  {t:"Vale uma flor e um chocolate", d:"Você me disse que são os seus presentes preferidos no mundo. Então vão aparecer sem precisar de data nenhuma.", f:"06.08 · “são meus presentes preferidos no mundo”"},
+  {t:"Vale um vinho e uma massa", d:"E eu tomo uma taça com você. Prometo fazer cara de quem está amando.", f:"18.06 · “queria que você gostasse de vinho também”"},
+  {t:"Vale um gnocchi ao molho branco", d:"Você escolhe o lugar, eu pago e ainda te dou metade do meu.", f:"18.07 · “eu amo o gnocchi, molho branco”"},
+  {t:"Vale um Oguru só nosso", d:"Sem placar e sem pressa. Ou com placar, se você quiser revanche.", f:"o nosso ritual"},
+  {t:"Vale um café da manhã a dois", d:"Daqueles que melhoram a semana inteira. Eu acordo cedo, juro.", f:"o nosso jeito favorito de começar o dia"},
+  {t:"Vale um passeio no parque com a Wendy", d:"Nós três, sem hora pra voltar. Ela escolhe o caminho.", f:"70 vezes · “vou descer com a wendy”"},
+  {t:"Vale um sim", d:"Pra qualquer pedido seu, do jeitinho que você imaginar. Esse não vence nunca.", f:"o mais raro da coleção", rara:true}
+];
+
+// EDITAR: o dicionário (as contagens são da conversa, de 05/06 a 14/12)
+const dicionario = [
+  {p:"eu te amo muito muito", c:"expr.", d:"Declaração oficial. Nos dias bons de verdade, vem com um terceiro “muito”.", ex:"“eu te amo muito muito muito”", n:"569 vezes"},
+  {p:"eu com mais", c:"expr.", d:"Resposta oficial a “tô com saudades”. Quer dizer que a saudade dela é maior. Não aceita contra-argumento.", ex:"“eu com mais”", n:"62 vezes"},
+  {p:"mivida", c:"subst.", d:"Eu. Usado principalmente depois de “ta bom”.", ex:"“ta bom mivida”", n:"111 vezes"},
+  {p:"vidoca", c:"subst.", d:"Eu também, na versão mais fofa. Raro, e por isso vale ouro.", ex:"“feliz oito meses vidoca”", n:"8 vezes"},
+  {p:"osh", c:"interj.", d:"Espanto, dúvida ou indignação, em três letras.", ex:"“osh, eu te amo muitão”", n:"85 vezes"},
+  {p:"uhuuul", c:"interj.", d:"Felicidade que não cabe em letra minúscula.", ex:"“CHEGOU SEU PRESENTE, UHUUUL”", n:"64 vezes"},
+  {p:"uê", c:"interj.", d:"Encerra qualquer discussão com lógica irrefutável.", ex:"“desci com a wendy, ué”", n:"171 vezes"},
+  {p:"zero", c:"adv.", d:"Nem um pouco. Absolutamente nada.", ex:"“zero brava, mivida”", n:"158 vezes"},
+  {p:"vou descer com a Wendy", c:"expr.", d:"Já volto. A Wendy é prioridade e eu respeito.", ex:"“vou descer com a wendy tá bom?”", n:"70 vezes"}
+];
+
+// EDITAR: o jogo "Quem disse?" (G = Giu, L = Leo)
+const quemDisse = [
+  {f:"PQP JÁ SEI MEU BOLO", q:"G", c:"18 de novembro, quando você achou a bonequinha do bolo."},
+  {f:"EU POSSO FAZER O BOLO NA MÃO SE VC PRECISAR", q:"L", c:"18 de novembro, um minuto depois. Ainda bem que você tinha a Helo."},
+  {f:"comprei 5 vinhos", q:"G", c:"18 de junho. Cinco. Eu contei."},
+  {f:"VOU TER QUE COMPRAR UMA PASSAGEM P CHILE", q:"L", c:"15 de junho. Hoje o Chile já tem mês marcado: junho de 2027."},
+  {f:"eu gosto de bolo com a minha idade", q:"G", c:"29 de novembro. Por isso as velas são o 2 e o 5."},
+  {f:"Vc é a pessoa mais linda que já pisou nesse planeta", q:"L", c:"6 de agosto. Continuo assinando embaixo."},
+  {f:"tenho muito orgulho de você", q:"G", c:"28 de outubro, num dia em que eu precisava muito ouvir isso."},
+  {f:"Não compra vasinho pra flor não, tá bom? Eu vou comprar pra você", q:"L", c:"1º de dezembro, organizando a festa japa."}
+];
+
+(function niver(){
+  const lacre = document.getElementById('niverLacre');
+  const conteudo = document.getElementById('niverConteudo');
+  let aberto = false;
+  function abrir(animar){
+    if(aberto) return; aberto = true;
+    lacre.hidden = true; conteudo.hidden = false;
+    if(animar){ conteudo.classList.add('abrindo'); festa('grande', ['🎂','🌸','🍣']); }
+  }
+  function lacreTick(){
+    if(aberto) return;
+    if(niverAberto()){ abrir(chapters[current] && chapters[current].id === 'aniversario'); return; }
+    const diff = niverAbre.getTime() - Date.now();
+    document.getElementById('nv-h').textContent = String(Math.floor(diff/3600000)).padStart(2,'0');
+    document.getElementById('nv-m').textContent = String(Math.floor(diff/60000)%60).padStart(2,'0');
+    document.getElementById('nv-s').textContent = String(Math.floor(diff/1000)%60).padStart(2,'0');
+  }
+  window.niverTick = function(){
+    lacreTick();
+    // a novidade da capa
+    const now = Date.now(), news = document.getElementById('heroNewsTxt');
+    if(now < niverAbre.getTime() && niverAbre.getTime() - now < 3*86400000) news.innerHTML = 'falta pouco pro <b>seu dia</b>';
+    else if(now >= niverAbre.getTime() && now < niverFim.getTime()) news.innerHTML = 'hoje é o seu dia: <b>feliz 25</b>';
+  };
+  if(niverAberto()) abrir(false); else lacreTick();
+
+  /* ── o bolo ── */
+  const bolo = document.getElementById('bolo');
+  // babados (as bolinhas de chantilly na borda de cada andar)
+  function babado(id, cx, cy, rx, ry, n, r){
+    const g = document.getElementById(id);
+    for(let k=0;k<=n;k++){
+      const a = Math.PI - k*Math.PI/n;
+      g.appendChild(svgEl('circle', {cx:(cx + rx*Math.cos(a)).toFixed(1), cy:(cy + ry*Math.sin(a)).toFixed(1), r}));
+    }
+  }
+  babado('babado1', 160, 180, 122, 18, 22, 6.5);
+  babado('babado2', 160, 126, 76, 12, 15, 5);
+
+  const velas = [...bolo.querySelectorAll('.vela')];
+  const status = document.getElementById('boloStatus');
+  const pedido = document.getElementById('pedido');
+  const reacender = document.getElementById('reacenderBtn');
+  const acesas = ()=> velas.filter(v=>!v.classList.contains('apagada')).length;
+
+  function fumaca(vela){
+    const card = bolo.parentElement, rc = card.getBoundingClientRect();
+    const ch = vela.querySelector('.chama').getBoundingClientRect();
+    for(let k=0;k<5;k++){
+      const s = document.createElement('span');
+      s.className = 'fumaca';
+      s.style.left = (ch.left - rc.left + ch.width/2 - 5) + 'px';
+      s.style.top = (ch.top - rc.top + ch.height*.4) + 'px';
+      s.style.setProperty('--dx', (Math.random()*24-12)+'px');
+      s.style.animationDelay = (k*.12)+'s';
+      card.appendChild(s);
+      setTimeout(()=>s.remove(), 2200);
+    }
+  }
+  function apagar(vela){
+    if(vela.classList.contains('apagada')) return;
+    vela.classList.add('apagada');
+    fumaca(vela);
+    const falta = acesas();
+    if(falta === 1){ status.textContent = 'Falta uma. Capricha!'; return; }
+    if(falta === 0){
+      status.innerHTML = 'Parabéns, princesa! Vinte e cinco.';
+      pararMic();
+      festa('grande', ['🎂','🌸','🎉']);
+      pedido.hidden = false;
+      reacender.hidden = false;
+      setTimeout(()=>pedido.scrollIntoView({behavior: reduzMovimento ? 'auto' : 'smooth', block:'center'}), 900);
+    }
+  }
+  velas.forEach(v=>v.querySelector('.alvo').addEventListener('click', ()=>apagar(v)));
+  reacender.onclick = ()=>{
+    velas.forEach(v=>v.classList.remove('apagada'));
+    reacender.hidden = true;
+    status.textContent = 'Acesas de novo. Pode apagar quantas vezes quiser hoje.';
+  };
+
+  /* parabéns numa caixinha de música (Web Audio, nada pra baixar) */
+  let tocando = false;
+  const cantarBtn = document.getElementById('cantarBtn');
+  cantarBtn.onclick = ()=>{
+    if(tocando) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    const ctx = new AC();
+    const N = {G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99};
+    const mel = [['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],
+                 ['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],
+                 ['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],
+                 ['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',3]];
+    const bat = .42; let t = ctx.currentTime + .08;
+    const mestre = ctx.createGain(); mestre.gain.value = .22; mestre.connect(ctx.destination);
+    mel.forEach(([n,d])=>{
+      [1,2,3].forEach((h,k)=>{
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = k ? 'sine' : 'triangle';
+        o.frequency.value = N[n]*h;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime([1,.28,.1][k], t+.012);
+        g.gain.exponentialRampToValueAtTime(.0008, t + Math.max(.9, d*bat*1.6));
+        o.connect(g); g.connect(mestre);
+        o.start(t); o.stop(t + Math.max(1, d*bat*1.7));
+      });
+      t += d*bat;
+    });
+    tocando = true; bolo.classList.add('cantando');
+    cantarBtn.classList.add('on'); cantarBtn.textContent = 'cantando...';
+    status.textContent = 'Parabéns pra você, nesta data querida...';
+    setTimeout(()=>{
+      tocando = false; bolo.classList.remove('cantando');
+      cantarBtn.classList.remove('on'); cantarBtn.textContent = 'cantar de novo';
+      if(acesas()) status.textContent = 'Agora sopra! (ou toca nas chamas)';
+      ctx.close();
+    }, (t - ctx.currentTime)*1000 + 900);
+  };
+
+  /* soprar no microfone */
+  const soprarBtn = document.getElementById('soprarBtn');
+  let micStream = null, micCtx = null;
+  function pararMic(){
+    if(micStream) micStream.getTracks().forEach(tr=>tr.stop());
+    if(micCtx) micCtx.close().catch(()=>{});
+    micStream = null; micCtx = null;
+    soprarBtn.classList.remove('on'); soprarBtn.textContent = 'soprar de verdade';
+    document.getElementById('soprarDica').hidden = true;
+  }
+  soprarBtn.onclick = async ()=>{
+    if(micStream){ pararMic(); return; }
+    if(!acesas()) return;
+    try{
+      micStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    }catch(e){
+      status.textContent = 'Sem microfone por aqui. Toca nas chamas que funciona igual.';
+      return;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    micCtx = new AC();
+    const an = micCtx.createAnalyser(); an.fftSize = 1024;
+    micCtx.createMediaStreamSource(micStream).connect(an);
+    const buf = new Float32Array(an.fftSize);
+    soprarBtn.classList.add('on'); soprarBtn.textContent = 'ouvindo... (parar)';
+    document.getElementById('soprarDica').hidden = false;
+    let forte = 0, espera = 0;
+    (function ouvir(){
+      if(!micStream) return;
+      an.getFloatTimeDomainData(buf);
+      let s = 0; for(let k=0;k<buf.length;k++) s += buf[k]*buf[k];
+      const rms = Math.sqrt(s/buf.length);
+      forte = rms > .16 ? forte + 1 : 0;
+      if(forte >= 4 && Date.now() > espera){
+        const v = velas.find(x=>!x.classList.contains('apagada'));
+        if(v){ apagar(v); espera = Date.now() + 450; forte = 0; }
+      }
+      requestAnimationFrame(ouvir);
+    })();
+  };
+
+  /* o pedido */
+  const PEDIDO_KEY = 'giu-pedido-25';
+  const txt = document.getElementById('pedidoTxt');
+  const ok = document.getElementById('pedidoOk');
+  const salvo = lerSalvo(PEDIDO_KEY, '');
+  if(salvo){ txt.value = salvo; ok.textContent = 'pedido guardado'; }
+  document.getElementById('pedidoBtn').onclick = ()=>{
+    const v = txt.value.trim();
+    if(!v){ txt.focus(); ok.textContent = 'escreve alguma coisinha antes'; return; }
+    salvar(PEDIDO_KEY, v);
+    ok.textContent = 'pedido guardado. Agora é com o universo (e comigo).';
+    burstAt(document.getElementById('pedidoBtn'), 14);
+  };
+
+  /* ── as caixinhas ── */
+  const CX_KEY = 'giu-caixas-25';
+  let cx = lerSalvo(CX_KEY, null);
+  if(!cx || !Array.isArray(cx.ordem) || cx.ordem.length !== vales.length){
+    cx = {ordem: shuffle(vales.map((_,k)=>k)), abertas: []};
+    salvar(CX_KEY, cx);
+  }
+  const caixasEl = document.getElementById('caixas');
+  const valeEl = document.getElementById('vale');
+  function mostrarVale(k){
+    const v = vales[k];
+    valeEl.hidden = false;
+    valeEl.classList.toggle('rara', !!v.rara);
+    document.getElementById('valeTag').textContent = v.rara ? 'vale raro' : 'vale';
+    document.getElementById('valeT').textContent = v.t;
+    document.getElementById('valeD').textContent = v.d;
+    document.getElementById('valeF').textContent = v.f;
+    const papel = valeEl.querySelector('.vale-papel');
+    papel.style.animation = 'none'; void papel.offsetWidth; papel.style.animation = '';
+  }
+  function contarCaixas(){ document.getElementById('cxCount').textContent = cx.abertas.length; }
+  cx.ordem.forEach((k, pos)=>{
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'caixa';
+    b.innerHTML = '<span class="tampa" aria-hidden="true"></span><span class="corpo" aria-hidden="true"><span class="num">'+(pos+1)+'</span></span><span class="rot"></span>';
+    const marcarAberta = ()=>{
+      b.classList.add('aberta'); if(vales[k].rara) b.classList.add('rara');
+      b.querySelector('.rot').textContent = vales[k].t.replace(/^Vale (um |uma )?/, '');
+      b.setAttribute('aria-label', 'Caixinha '+(pos+1)+', aberta: '+vales[k].t);
+    };
+    b.setAttribute('aria-label', 'Abrir a caixinha '+(pos+1));
+    if(cx.abertas.includes(k)) marcarAberta();
+    b.onclick = ()=>{
+      if(b.classList.contains('aberta')){ mostrarVale(k); return; }
+      b.classList.add('tremendo');
+      setTimeout(()=>{
+        b.classList.remove('tremendo');
+        marcarAberta();
+        cx.abertas.push(k); salvar(CX_KEY, cx); contarCaixas();
+        mostrarVale(k);
+        if(vales[k].rara) festa('media', ['✨','🌸']); else burstAt(b, 12);
+        if(cx.abertas.length === vales.length) setTimeout(()=>festa('media', ['🎁','🌸']), 600);
+      }, reduzMovimento ? 0 : 500);
+    };
+    caixasEl.appendChild(b);
+  });
+  contarCaixas();
+
+  /* ── o dicionário ── */
+  const dicio = document.getElementById('dicio');
+  const dl = document.createElement('dl');
+  dicionario.forEach(e=>{
+    const div = document.createElement('div'); div.className = 'verbete';
+    const dt = document.createElement('dt'); dt.textContent = e.p;
+    const cls = document.createElement('span'); cls.className = 'cls'; cls.textContent = e.c; dt.appendChild(cls);
+    const dd = document.createElement('dd'); dd.textContent = e.d;
+    const ex = document.createElement('span'); ex.className = 'ex'; ex.textContent = e.ex; dd.appendChild(ex);
+    const n = document.createElement('span'); n.className = 'cont'; n.textContent = e.n; dd.appendChild(n);
+    div.append(dt, dd); dl.appendChild(div);
+  });
+  dicio.appendChild(dl);
+
+  /* ── quem disse? ── */
+  const card = document.getElementById('qdCard');
+  const montarQd = card.innerHTML;
+  let qi = 0, acertos = 0, ordemQd = shuffle(quemDisse);
+  function ligarQd(){
+    const prog = document.getElementById('qdProg'), frase = document.getElementById('qdFrase');
+    const ctxEl = document.getElementById('qdCtx'), prox = document.getElementById('qdNext');
+    const opts = [...card.querySelectorAll('.qd-opt')];
+    const item = ordemQd[qi];
+    prog.textContent = 'frase ' + (qi+1) + ' de ' + ordemQd.length;
+    frase.textContent = '“' + item.f + '”';
+    opts.forEach(o=>{
+      o.onclick = ()=>{
+        const certo = o.dataset.q === item.q;
+        if(certo) acertos++;
+        opts.forEach(x=>{ x.disabled = true; if(x.dataset.q === item.q) x.classList.add('right'); else if(x === o) x.classList.add('wrong'); });
+        ctxEl.innerHTML = '<b>' + (certo ? 'Isso!' : 'Quase.') + '</b> ' + (item.q === 'G' ? 'Foi você' : 'Fui eu') + ', ' + item.c.charAt(0).toLowerCase() + item.c.slice(1);
+        if(certo) burstAt(o, 8);
+        prox.hidden = false;
+        prox.textContent = qi === ordemQd.length-1 ? 'ver o resultado' : 'próxima';
+        prox.focus({preventScroll:true});
+      };
+    });
+    prox.onclick = ()=>{
+      qi++;
+      if(qi >= ordemQd.length) return fimQd();
+      card.innerHTML = montarQd; ligarQd();
+    };
+  }
+  function fimQd(){
+    const msg = acertos === ordemQd.length ? 'Gabaritou. Você conhece a gente de cor.'
+      : acertos >= ordemQd.length - 2 ? 'Quase tudo! A nossa conversa é sua também.'
+      : 'Tudo bem: o importante é que todas terminam em “eu te amo”.';
+    card.innerHTML = '<div class="qd-fim"><div class="score">'+acertos+'/'+ordemQd.length+'</div><p>'+msg+'</p><button class="btn ghost small" type="button" id="qdDeNovo">jogar de novo</button></div>';
+    if(acertos >= ordemQd.length - 2) festa('media', ['💬','🌸']);
+    document.getElementById('qdDeNovo').onclick = ()=>{ qi = 0; acertos = 0; ordemQd = shuffle(quemDisse); card.innerHTML = montarQd; ligarQd(); };
+  }
+  ligarQd();
+
+  /* ── comemorar ── */
+  let vezes = 0;
+  document.getElementById('comemorarBtn').onclick = ()=>{
+    vezes++;
+    festa('grande', ['🎂','🌸','🍣','🥂']);
+    const t = document.getElementById('niverFimTxt');
+    t.innerHTML = vezes === 1 ? 'Feliz <em>25</em>, princesa. Eu te amo muito muito.'
+      : vezes === 2 ? 'Eu te amo muito muito <em>muito</em>.'
+      : 'Eu com mais. <em>Sempre.</em>';
+  };
+})();
+
 /* inicializa */
 updateChrome();
 function capaJuntos(){
@@ -2811,8 +3412,8 @@ function capaJuntos(){
     : '<b>'+meses+' '+(meses===1?'mês':'meses')+'</b> e <b>'+dias+' dias</b> de nós.';
 }
 capaJuntos();
-tick(); rioTick(); oguruTick();
-setInterval(()=>{ tick(); rioTick(); oguruTick(); }, 1000);
+tick(); rioTick(); oguruTick(); niverTick();
+setInterval(()=>{ tick(); rioTick(); oguruTick(); niverTick(); }, 1000);
 setInterval(capaJuntos, 60000);
 abrirPeloHash();
 window.addEventListener('hashchange', abrirPeloHash);

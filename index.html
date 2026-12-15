@@ -798,6 +798,11 @@ details.fold[open] summary::after{transform:rotate(45deg)}
 .lacre-cd span{display:flex;flex-direction:column;align-items:center;gap:.3rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro)}
 .lacre-cd b{font-family:var(--serif);font-weight:700;font-size:clamp(2.2rem,10vw,3.2rem);line-height:1;color:var(--salmao);font-variant-numeric:tabular-nums;min-width:2ch}
 .lacre-sub{font-size:.9rem;color:var(--texto-2)}
+.lacre-form{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1.3rem auto 0;max-width:340px}
+.lacre-form input{flex:1;min-width:0;min-height:44px;padding:.6rem .9rem;border-radius:10px;border:1px solid var(--fio-forte);background:var(--laca-3);color:var(--texto);font-family:var(--serif);font-size:1.05rem;text-align:center;letter-spacing:.06em}
+.lacre-form input:focus{outline:2px solid var(--salmao);outline-offset:2px}
+.lacre-form.errou{animation:tremer .45s ease-in-out}
+.lacre-erro{min-height:1.5em;margin-top:.8rem;font-size:.9rem;color:var(--sakura)}
 .niver.abrindo{animation:niverIn 1.4s var(--ease) both}
 @keyframes niverIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
 
@@ -985,16 +990,21 @@ details.fold[open] summary::after{transform:rotate(45deg)}
   </section>
 
   <!-- ══════════════ FELIZ 25 (15.12.2026) ══════════════ -->
-  <!-- Fica lacrado até a meia-noite do dia 15. Pra ver antes, abra o site com ?ensaio no fim do endereço. -->
+  <!-- Fica trancado com senha (procure NIVER_SENHA_HASH). Pra testar sem senha, abra o site com ?ensaio no fim do endereço. -->
   <section id="aniversario" class="chapter" data-title="Feliz 25" data-part="0" data-band="15.12.2026 · o seu dia" data-new>
     <h2 class="title">Feliz <em>25</em>, princesa</h2>
 
     <!-- o lacre: aparece até dar meia-noite -->
     <div class="lacre" id="niverLacre">
       <svg class="lacre-selo" aria-hidden="true"><use href="#selo"/></svg>
-      <p class="lacre-txt">Esse capítulo está lacrado até o seu dia começar.</p>
-      <div class="lacre-cd" aria-live="off"><span><b id="nv-h">00</b>horas</span><span><b id="nv-m">00</b>minutos</span><span><b id="nv-s">00</b>segundos</span></div>
-      <p class="lacre-sub">À meia-noite ele abre sozinho. Pode deixar essa tela aberta.</p>
+      <p class="lacre-txt">Esse capítulo está lacrado com uma senha.</p>
+      <p class="lacre-sub">Quem tem a senha é o Leo. Pede pra ele.</p>
+      <form class="lacre-form" id="lacreForm" autocomplete="off">
+        <label class="sr" for="lacreSenha">Senha do capítulo</label>
+        <input id="lacreSenha" type="text" placeholder="a senha" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40">
+        <button class="btn small" type="submit">abrir</button>
+      </form>
+      <p class="lacre-erro" id="lacreErro" aria-live="polite"></p>
     </div>
 
     <div class="niver" id="niverConteudo" hidden>
@@ -2231,7 +2241,7 @@ function rioTick(){
 }
 document.getElementById('heroNews').onclick = ()=>{
   const agora = Date.now();
-  const naJanelaNiver = agora > niverAbre.getTime() - 3*86400000 && agora < niverFim.getTime();
+  const naJanelaNiver = agora < niverFim.getTime();
   const alvo = naJanelaNiver ? 'aniversario' : agora < oguruData.getTime() + 3*3600000 ? 'campeonato' : agora > viagemRio.volta ? 'chile' : 'rio';
   go(chapters.findIndex(c=>c.id===alvo));
 };
@@ -3073,11 +3083,20 @@ if('serviceWorker' in navigator && location.protocol !== 'file:'){
 })();
 
 /* ═══════════════════ FELIZ 25 ═══════════════════ */
-// EDITAR: quando o capítulo abre (meia-noite do dia 15, horário de Brasília)
+// o dia dela (a novidade da capa muda nesse dia)
 const niverAbre = new Date("2026-12-15T00:00:00-03:00");
 const niverFim = new Date("2026-12-16T00:00:00-03:00");
 const niverEnsaio = /[?&]ensaio\b/.test(location.search);
-const niverAberto = ()=> niverEnsaio || Date.now() >= niverAbre.getTime();
+// EDITAR: a senha do capítulo fica guardada só como SHA-256 (minúsculas, sem espaços).
+// Pra trocar: node -e "console.log(require('crypto').createHash('sha256').update('novasenha').digest('hex'))"
+const NIVER_SENHA_HASH = '98bf0caa6fd6a67e0c6325d9981f1fff13939b08a8fb59c4dbd3d9b57f05a464';
+const NIVER_CHAVE = 'giu-niver-25-chave';
+const niverAberto = ()=> niverEnsaio || lerSalvo(NIVER_CHAVE, '') === NIVER_SENHA_HASH;
+async function hashSenha(t){
+  const limpo = t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,'');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(limpo));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
 
 // EDITAR: os vales das caixinhas (o "rara: true" é o raro, aparece dourado)
 const vales = [
@@ -3124,22 +3143,33 @@ const quemDisse = [
     lacre.hidden = true; conteudo.hidden = false;
     if(animar){ conteudo.classList.add('abrindo'); festa('grande', ['🎂','🌸','🍣']); }
   }
-  function lacreTick(){
-    if(aberto) return;
-    if(niverAberto()){ abrir(chapters[current] && chapters[current].id === 'aniversario'); return; }
-    const diff = niverAbre.getTime() - Date.now();
-    document.getElementById('nv-h').textContent = String(Math.floor(diff/3600000)).padStart(2,'0');
-    document.getElementById('nv-m').textContent = String(Math.floor(diff/60000)%60).padStart(2,'0');
-    document.getElementById('nv-s').textContent = String(Math.floor(diff/1000)%60).padStart(2,'0');
-  }
+  // a senha: quem acerta fica com o capítulo aberto nesse celular
+  const form = document.getElementById('lacreForm'), erro = document.getElementById('lacreErro');
+  let tentativas = 0;
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const campo = document.getElementById('lacreSenha');
+    if(!campo.value.trim()){ campo.focus(); return; }
+    let h = '';
+    try{ h = await hashSenha(campo.value); }catch(err){ erro.textContent = 'Esse navegador não conseguiu conferir a senha. Tenta pelo Safari ou Chrome.'; return; }
+    if(h === NIVER_SENHA_HASH){
+      salvar(NIVER_CHAVE, h);
+      erro.textContent = '';
+      abrir(true);
+      window.scrollTo({top:0, behavior:'instant'});
+    } else {
+      tentativas++;
+      erro.textContent = tentativas < 3 ? 'Não é essa. Tenta de novo.' : 'Não é essa. Pede uma dica pro Leo.';
+      form.classList.remove('errou'); void form.offsetWidth; form.classList.add('errou');
+      campo.select();
+    }
+  });
   window.niverTick = function(){
-    lacreTick();
     // a novidade da capa
     const now = Date.now(), news = document.getElementById('heroNewsTxt');
-    if(now < niverAbre.getTime() && niverAbre.getTime() - now < 3*86400000) news.innerHTML = 'falta pouco pro <b>seu dia</b>';
-    else if(now >= niverAbre.getTime() && now < niverFim.getTime()) news.innerHTML = 'hoje é o seu dia: <b>feliz 25</b>';
+    if(now < niverFim.getTime()) news.innerHTML = now >= niverAbre.getTime() ? 'hoje é o seu dia: <b>feliz 25</b>' : 'tem um <b>capítulo novo</b> com senha';
   };
-  if(niverAberto()) abrir(false); else lacreTick();
+  if(niverAberto()) abrir(false);
 
   /* ── o bolo ── */
   const bolo = document.getElementById('bolo');

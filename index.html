@@ -827,6 +827,19 @@ details.fold[open] summary::after{transform:rotate(45deg)}
 .bolo-acoes .btn.on{box-shadow:inset 0 0 0 1px var(--salmao);color:var(--salmao)}
 .bolo-dica{margin-top:.8rem;font-size:.86rem;color:var(--texto-2)}
 
+/* o recado em áudio */
+.recado{display:flex;align-items:center;gap:1rem;margin-top:1.2rem;padding:1rem 1.1rem;border-radius:14px;background:var(--fibra),var(--washi);color:var(--tinta);box-shadow:var(--sombra);animation:valeIn .7s var(--ease) both}
+.recado-play{flex:none;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--vermelhao);box-shadow:inset 0 0 0 3px var(--vermelhao),inset 0 0 0 4px rgba(243,236,226,.6),0 8px 16px rgba(0,0,0,.3)}
+.recado-play svg{width:24px;height:24px;fill:var(--washi)}
+.recado-play .ico-pause,.recado.tocando .recado-play .ico-play{display:none}
+.recado.tocando .recado-play .ico-pause{display:block}
+.recado-play:focus-visible{outline:2px solid var(--salmao);outline-offset:3px}
+.recado-info{flex:1;min-width:0}
+.recado-info b{font-family:var(--serif);font-weight:700;font-size:1.08rem}
+.recado-barra{position:relative;height:6px;margin:.55rem 0 .35rem;border-radius:6px;background:rgba(106,84,82,.22);overflow:hidden;cursor:pointer}
+.recado-barra i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--vermelhao);border-radius:6px}
+.recado-tempo{font-size:.78rem;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+
 /* o pedido */
 .pedido{margin-top:.4rem}
 .pedido textarea{width:100%;margin-top:1rem;padding:1rem 1.1rem;border-radius:10px;border:1px solid var(--fio-forte);background:var(--fibra),var(--washi);color:var(--tinta);font-family:var(--serif);font-weight:500;font-size:1.06rem;line-height:1.7;resize:vertical}
@@ -899,6 +912,39 @@ details.fold[open] summary::after{transform:rotate(45deg)}
 .qd-fim{text-align:center}
 .qd-fim .score{font-family:var(--serif);font-weight:700;font-size:3.2rem;color:var(--salmao);line-height:1.1}
 .qd-fim p{margin:.7rem auto 1.2rem;max-width:34ch}
+
+/* 25 anos de você */
+.vida{margin-top:1.3rem;padding:clamp(1.3rem,4vw,2rem);border-radius:14px;border:1px solid var(--fio);background:var(--laca-2);box-shadow:var(--sombra)}
+.vida-n{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .8rem}
+.vida-n b{font-family:var(--serif);font-weight:700;font-size:clamp(2.8rem,12vw,4rem);line-height:1;color:var(--salmao);font-variant-numeric:tabular-nums}
+.vida-n span{font-family:var(--serif);font-weight:600;font-size:1.15rem}
+.vida-barra{position:relative;height:10px;margin:1.2rem 0 .5rem;border-radius:10px;background:var(--laca-4);overflow:hidden}
+.vida-barra i{position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--sakura),var(--salmao));border-radius:10px;transition:width 1.6s var(--ease)}
+.vida-leg{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro)}
+.vida-leg b{color:var(--salmao);font-variant-numeric:tabular-nums}
+.vida-bate{display:flex;gap:.8rem;align-items:flex-start;margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--fio)}
+.vida-bate svg{flex:none;width:28px;height:28px;fill:var(--vermelhao);margin-top:.15rem;animation:bate 0.83s ease-in-out infinite}
+.vida-bate p{color:var(--texto-2)}
+.vida-bate b{color:var(--texto);font-variant-numeric:tabular-nums}
+@keyframes bate{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.vida-fecho{margin-top:1.1rem;font-family:var(--serif);font-weight:600;font-size:1.15rem;color:var(--sakura)}
+
+/* coisas que você me disse */
+.bilhetes{margin-top:1.3rem}
+.bilhete{display:flex;flex-direction:column;justify-content:center;gap:1rem;width:100%;min-height:220px;padding:clamp(1.6rem,6vw,2.4rem);border:0;border-radius:6px;cursor:pointer;text-align:left;background:var(--fibra),var(--washi);color:var(--tinta);box-shadow:var(--sombra-alta);transform:rotate(-.8deg);transition:transform .4s var(--ease)}
+.bilhete:hover{transform:rotate(0) translateY(-2px)}
+.bilhete:focus-visible{outline:2px solid var(--salmao);outline-offset:4px}
+.bilhete.troca{animation:bilheteIn .6s var(--ease) both}
+@keyframes bilheteIn{from{opacity:0;transform:translateX(26px) rotate(2deg)}to{opacity:1;transform:rotate(-.8deg)}}
+.bilhete-q{font-family:var(--serif);font-weight:600;font-size:clamp(1.35rem,5.4vw,1.8rem);line-height:1.4;text-wrap:balance}
+.bilhete-d{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--salmao-escuro)}
+.bilhete.final .bilhete-q{color:var(--vermelhao)}
+.bilhetes-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.1rem}
+.bilhetes-nav .btn{min-width:52px}
+.bilhetes-cont{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ouro);font-variant-numeric:tabular-nums}
+
+/* a capa no dia dela */
+.capa-niver{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.4rem,4.6vw,2rem);letter-spacing:.01em;color:var(--sakura);margin-bottom:.35rem}
 
 /* a melhor fase */
 .melhor-fase{margin-top:1.2rem;padding:1.6rem 0 .4rem;border-top:1px solid var(--fio);text-align:center}
@@ -1078,6 +1124,20 @@ details.fold[open] summary::after{transform:rotate(45deg)}
         <p class="bolo-dica" id="soprarDica" hidden>Sopra no microfone do celular, bem pertinho.</p>
       </div>
 
+      <!-- o recado em áudio (EDITAR: troque o arquivo em audio/recado-leo.m4a) -->
+      <div class="recado" id="recado" hidden>
+        <button class="recado-play" type="button" id="recadoPlay" aria-label="Ouvir o recado do Leo">
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+        </button>
+        <div class="recado-info">
+          <b>Um recado meu pra você</b>
+          <div class="recado-barra" aria-hidden="true"><i id="recadoBarra"></i></div>
+          <span class="recado-tempo" id="recadoTempo">0:42</span>
+        </div>
+        <audio id="recadoAudio" src="audio/recado-leo.m4a" preload="none"></audio>
+      </div>
+
       <div class="pedido" id="pedido" hidden>
         <h3 class="subhead">Agora faz um pedido</h3>
         <p>Escreve aqui. Fica guardado só nesse celular, nem eu consigo ler. No ano que vem a gente abre junto e vê se virou verdade.</p>
@@ -1087,6 +1147,17 @@ details.fold[open] summary::after{transform:rotate(45deg)}
           <button class="btn small" type="button" id="pedidoBtn">guardar o pedido</button>
           <span class="pedido-ok" id="pedidoOk" aria-live="polite"></span>
         </div>
+      </div>
+
+      <!-- 25 ANOS DE VOCÊ -->
+      <h3 class="subhead">25 anos de você</h3>
+      <p>Fiz as contas. Eu cheguei tarde, mas cheguei.</p>
+      <div class="vida">
+        <div class="vida-n"><b id="vidaDias">9.131</b><span>dias de você no mundo</span></div>
+        <div class="vida-barra" aria-hidden="true"><i id="vidaBarra"></i></div>
+        <div class="vida-leg"><span>15.12.2001</span><span><b id="vidaComigo">518</b> deles comigo</span></div>
+        <div class="vida-bate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg><p>e o seu coração já bateu mais ou menos <b id="vidaBatidas">0</b> vezes. Esse número não para de subir enquanto você lê.</p></div>
+        <p class="vida-fecho">E eu quero estar em todos os próximos.</p>
       </div>
 
       <!-- AS CAIXINHAS -->
@@ -1121,6 +1192,21 @@ details.fold[open] summary::after{transform:rotate(45deg)}
         </div>
         <p class="qd-ctx" id="qdCtx" aria-live="polite"></p>
         <button class="btn small" type="button" id="qdNext" hidden>próxima</button>
+      </div>
+
+      <!-- COISAS QUE VOCÊ ME DISSE (EDITAR: a lista está no JavaScript, em "const frasesDela") -->
+      <h3 class="subhead">Coisas que você me disse</h3>
+      <p>Eu li a nossa conversa inteira e guardei essas. Toca no bilhete pra ver o próximo.</p>
+      <div class="bilhetes">
+        <button class="bilhete" type="button" id="bilhete" aria-live="polite">
+          <span class="bilhete-q" id="bilheteQ"></span>
+          <span class="bilhete-d" id="bilheteD"></span>
+        </button>
+        <div class="bilhetes-nav">
+          <button class="btn ghost small" type="button" id="bilheteAnt" aria-label="Bilhete anterior"><span class="esq"><svg class="ico" aria-hidden="true"><use href="#seta"/></svg></span></button>
+          <span class="bilhetes-cont" id="bilheteCont"></span>
+          <button class="btn ghost small" type="button" id="bilheteProx" aria-label="Próximo bilhete"><svg class="ico" aria-hidden="true"><use href="#seta"/></svg></button>
+        </div>
       </div>
 
       <!-- A MELHOR FASE -->
@@ -3122,6 +3208,24 @@ const dicionario = [
   {p:"vou descer com a Wendy", c:"expr.", d:"Já volto. A Wendy é prioridade e eu respeito.", ex:"“vou descer com a wendy tá bom?”", n:"70 vezes"}
 ];
 
+// EDITAR: as frases dela (da nossa conversa)
+const frasesDela = [
+  {f:"obrigada por voltar pra mim", d:"24 de julho, de manhã cedo"},
+  {f:"em como eu amo a nossa história, sabia? acho ela tão romântica e linda", d:"24 de julho"},
+  {f:"ter encontrado você no meio desse mundo imenso é uma sorte inexplicável", d:"4 de agosto"},
+  {f:"você é a minha pessoa preferida nesse mundo", d:"8 de setembro"},
+  {f:"porque eu vou te escolher pra sempre", d:"28 de setembro"},
+  {f:"há um ano e três meses você entrou na minha vida pra ficar, espero que pra sempre", d:"6 de outubro"},
+  {f:"não tenha a menor dúvida de que também serei e sou sempre sua maior fã", d:"19 de outubro"},
+  {f:"sou muito feliz com você", d:"29 de outubro"},
+  {f:"você é minha vidoca toda", d:"26 de novembro"},
+  {f:"Eu guardei todas. E respondo todas do mesmo jeito: eu com mais.", d:"Leo, hoje", final:true}
+];
+
+// EDITAR: o dia em que ela nasceu e o dia em que a gente se conheceu
+const nascimentoGiu = new Date("2001-12-15T00:00:00-03:00");
+const conheciGiu = new Date("2025-07-15T00:00:00-03:00");
+
 // EDITAR: o jogo "Quem disse?" (G = Giu, L = Leo)
 const quemDisse = [
   {f:"PQP JÁ SEI MEU BOLO", q:"G", c:"18 de novembro, quando você achou a bonequinha do bolo."},
@@ -3216,10 +3320,38 @@ const quemDisse = [
       festa('grande', ['🎂','🌸','🎉']);
       pedido.hidden = false;
       reacender.hidden = false;
+      mostrarRecado();
       setTimeout(()=>pedido.scrollIntoView({behavior: reduzMovimento ? 'auto' : 'smooth', block:'center'}), 900);
     }
   }
   velas.forEach(v=>v.querySelector('.alvo').addEventListener('click', ()=>apagar(v)));
+
+  /* o recado em áudio: aparece e toca sozinho na primeira vez que as velas apagam */
+  const recado = document.getElementById('recado'), audio = document.getElementById('recadoAudio');
+  const recadoTempo = document.getElementById('recadoTempo'), recadoBarra = document.getElementById('recadoBarra');
+  let recadoJaTocou = false;
+  const mmss = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+  function mostrarRecado(){
+    recado.hidden = false;
+    if(recadoJaTocou) return;
+    recadoJaTocou = true;
+    status.innerHTML = 'Parabéns, princesa! Vinte e cinco.<br>Agora escuta isso aqui.';
+    setTimeout(()=>{ audio.play().catch(()=>{}); }, 1600);
+  }
+  document.getElementById('recadoPlay').onclick = ()=>{ audio.paused ? audio.play().catch(()=>{}) : audio.pause(); };
+  audio.addEventListener('play', ()=>recado.classList.add('tocando'));
+  audio.addEventListener('pause', ()=>recado.classList.remove('tocando'));
+  audio.addEventListener('ended', ()=>{ recado.classList.remove('tocando'); recadoBarra.style.width = '100%'; });
+  audio.addEventListener('timeupdate', ()=>{
+    if(!audio.duration) return;
+    recadoBarra.style.width = (audio.currentTime/audio.duration*100) + '%';
+    recadoTempo.textContent = mmss(audio.currentTime) + ' / ' + mmss(audio.duration);
+  });
+  recado.querySelector('.recado-barra').addEventListener('click', e=>{
+    if(!audio.duration) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left)/r.width)) * audio.duration;
+  });
   reacender.onclick = ()=>{
     velas.forEach(v=>v.classList.remove('apagada'));
     reacender.hidden = true;
@@ -3431,6 +3563,61 @@ const quemDisse = [
     document.getElementById('qdDeNovo').onclick = ()=>{ qi = 0; acertos = 0; ordemQd = shuffle(quemDisse); card.innerHTML = montarQd; ligarQd(); };
   }
   ligarQd();
+
+  /* ── 25 anos de você ── */
+  const DIA_MS = 86400000;
+  const fmt = n => n.toLocaleString('pt-BR');
+  function vidaTick(){
+    const agora = Date.now();
+    const dias = Math.floor((agora - nascimentoGiu.getTime())/DIA_MS);
+    const comigo = Math.floor((agora - conheciGiu.getTime())/DIA_MS);
+    document.getElementById('vidaDias').textContent = fmt(dias);
+    document.getElementById('vidaComigo').textContent = fmt(comigo);
+    // ~72 batidas por minuto desde que ela nasceu
+    document.getElementById('vidaBatidas').textContent = fmt(Math.floor((agora - nascimentoGiu.getTime())/1000*1.2));
+    document.getElementById('vidaBarra').style.width = Math.max(1.5, comigo/dias*100).toFixed(2)+'%';
+  }
+  vidaTick();
+  setInterval(()=>{ if(chapters[current].id === 'aniversario' && !conteudo.hidden) vidaTick(); }, 250);
+
+  /* ── coisas que você me disse ── */
+  let bi = 0;
+  const bil = document.getElementById('bilhete');
+  function mostrarBilhete(anim){
+    const b = frasesDela[bi];
+    document.getElementById('bilheteQ').textContent = b.final ? b.f : '“' + b.f + '”';
+    document.getElementById('bilheteD').textContent = b.d;
+    document.getElementById('bilheteCont').textContent = (bi+1) + ' de ' + frasesDela.length;
+    bil.classList.toggle('final', !!b.final);
+    if(anim){ bil.classList.remove('troca'); void bil.offsetWidth; bil.classList.add('troca'); }
+    if(b.final && anim) burstAt(bil, 16);
+  }
+  const passaBilhete = d => { bi = (bi + d + frasesDela.length) % frasesDela.length; mostrarBilhete(true); };
+  bil.onclick = ()=>passaBilhete(1);
+  document.getElementById('bilheteProx').onclick = ()=>passaBilhete(1);
+  document.getElementById('bilheteAnt').onclick = ()=>passaBilhete(-1);
+  mostrarBilhete(false);
+
+  /* ── a capa no dia dela (só no dia 15) ── */
+  let capaFesta = false;
+  function capaNiver(){
+    const agora = Date.now();
+    const hoje = agora >= niverAbre.getTime() && agora < niverFim.getTime();
+    if(hoje === capaFesta) return;
+    capaFesta = hoje;
+    const nome = document.querySelector('.capa-nome'), frase = document.querySelector('.capa-frase'), topo = document.querySelector('.capa-top span:last-child');
+    if(hoje){
+      nome.dataset.orig = nome.innerHTML; frase.dataset.orig = frase.innerHTML; topo.dataset.orig = topo.textContent;
+      nome.innerHTML = '<span class="capa-niver">feliz 25,</span>Giuliana';
+      frase.textContent = '“Hoje o site inteiro é seu, princesa. Começa pelo capítulo I.”';
+      topo.textContent = '15.12.2026 · o seu dia';
+    } else if(nome.dataset.orig){
+      nome.innerHTML = nome.dataset.orig; frase.innerHTML = frase.dataset.orig; topo.textContent = topo.dataset.orig;
+    }
+  }
+  capaNiver();
+  const niverTickBase = window.niverTick;
+  window.niverTick = function(){ niverTickBase(); capaNiver(); };
 
   /* ── comemorar ── */
   let vezes = 0;
